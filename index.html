@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carta de Amor 💖</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #ffafbd, #ffc3a0);
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .contenedor {
+            background: #fff;
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            animation: aparecer 2s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #d62828;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .carta {
+            font-size: 19px;
+            line-height: 1.8;
+            color: #333;
+            white-space: pre-line;
+            min-height: 300px;
+        }
+
+        .firma {
+            margin-top: 40px;
+            text-align: right;
+            font-style: italic;
+            font-size: 18px;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e63946, #ff758f);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* 💖 CORAZONES AL FRENTE */
+        .corazon {
+            position: fixed;
+            top: -30px;
+            animation: caer linear forwards;
+            z-index: 9999; /* MUY AL FRENTE */
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes caer {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h1>Para la mujer que cambió mi vida ❤️</h1>
+
+    <div class="carta" id="texto"></div>
+
+    <div class="firma">
+        Con todo mi amor,<br>
+        <strong>Didier Gonzalez</strong>
+    </div>
+
+    <div class="botones">
+        <button onclick="lluviaDeCorazones()">Te amo ❤️</button>
+    </div>
+</div>
+
+<script>
+    const mensaje = `
+Desde que llegaste a mi vida, algo dentro de mí cambió para siempre.
+Cambiaste mi forma de ver el mundo, de sentir, de amar. Me enseñaste que el amor no es solo palabras, sino presencia, apoyo y paciencia. Gracias a ti aprendí a ser mejor persona, a escuchar más, a valorar los pequeños momentos y a no rendirme cuando las cosas se ponen difíciles.
+
+Contigo descubrí una versión de mí que no conocía, una versión que sonríe con más facilidad, que cree, que sueña y que no tiene miedo de sentir. Has sido calma en mis tormentas, fuerza en mis dudas y luz en mis días más oscuros. Sin proponértelo, sanaste partes de mí que ni siquiera sabía que estaban rotas.
+
+Y si algún día la vida me pone a prueba, si por alguna razón ya no puedo decirte todo esto con palabras, quiero que sepas algo muy claro: tú fuiste, eres y siempre serás lo mejor que la vida me pudo haber dado. Amarte ha sido el regalo más grande, y haberte encontrado es algo que agradeceré hasta mi último instante.
+
+No importa lo que pase, ni cuánto tiempo transcurra, llevas un lugar eterno en mi corazón. Gracias por existir, por elegirme y por cambiar mi vida de la manera más hermosa posible.
+
+Te amo hoy, mañana y siempre.
+    `;
+
+    let i = 0;
+    const velocidad = 35;
+
+    function escribirTexto() {
+        if (i < mensaje.length) {
+            document.getElementById("texto").innerHTML += mensaje.charAt(i);
+            i++;
+            setTimeout(escribirTexto, velocidad);
+        }
+    }
+
+    escribirTexto();
+
+    function lluviaDeCorazones() {
+        for (let i = 0; i < 120; i++) {
+            const corazon = document.createElement("div");
+            corazon.classList.add("corazon");
+            corazon.innerHTML = "❤️";
+
+            const size = Math.random() * 30 + 20;
+            corazon.style.fontSize = size + "px";
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.animationDuration = (Math.random() * 3 + 4) + "s";
+
+            document.body.appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 8000);
+        }
+    }
+</script>
+
+</body>
+</html>
